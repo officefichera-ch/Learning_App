@@ -1,0 +1,12 @@
+{
+  "name": "Lernpilot – dein persönlicher Lernraum",
+  "short_name": "Lernpilot",
+  "description": "Aus Schulunterlagen wird ein persönlicher Lernplan.",
+  "start_url": "./index.html#dashboard",
+  "display": "standalone",
+  "background_color": "#080b14",
+  "theme_color": "#070a13",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
