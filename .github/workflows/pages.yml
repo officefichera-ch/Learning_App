@@ -21,16 +21,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-        with:
-          ref: main
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Prepare static app
+      - name: Download static app files
         run: |
           mkdir _site
-          cp index.html app.js styles.css icon.svg manifest.webmanifest sw.js _site/
+          for file in index.html app.js styles.css icon.svg manifest.webmanifest sw.js; do
+            curl --fail --silent --show-error "https://raw.githubusercontent.com/officefichera-ch/Learning_App/main/$file" --output "_site/$file"
+          done
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
